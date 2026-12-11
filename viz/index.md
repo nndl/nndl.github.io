@@ -82,14 +82,13 @@ redirect_from:
 <div class="viz-grid">
   {% include viz-card.html
      url="/viz/cnn-conv-2d/"
-     title="二维卷积"
-     blurb="不同步长、填充下的二维卷积过程演示。"
-     thumb="/viz/cnn-in_5_out_3_p_0_s_0.gif" %}
+     title="二维卷积实验台"
+     blurb="改变卷积核、填充与步长，逐格核对乘加过程，观察输出尺寸如何变化。" %}
   {% include viz-card.html
      url="/viz/cnn-conv-more/"
      title="转置卷积与空洞卷积"
-     blurb="对比卷积、转置卷积；不同膨胀率下的空洞卷积。"
-     thumb="/viz/cnn-no_padding_no_strides_transposed.gif" %}
+     blurb="逐步观察输入贡献如何散射，以及膨胀率怎样扩大感受野。"
+     thumb="/viz/cnn-conv-more.svg" %}
   {% include viz-card.html
      url="/viz/cnn-googlenet/"
      title="GoogLeNet 结构"
@@ -101,7 +100,7 @@ redirect_from:
      blurb="PoloClub 出品的交互式 CNN 解释器，可逐层查看激活与卷积运算。"
      thumb="/assets/viz/ext/cnn-explainer.png" %}
   {% include viz-card.html url="/viz/conv-kernel/" title="卷积核手动滑动" blurb="3×3 核在图上一格格滑过，换边缘/竖线/锐化核，看同一张图被‘看’出不同特征。" %}
-  {% include viz-card.html url="/viz/pooling/" title="汇聚（池化）" blurb="2×2 窗口扫过特征图，最大 / 平均汇聚把它缩小、保留要点（平移不变）。" %}
+  {% include viz-card.html url="/viz/pooling/" title="汇聚（Pooling）" blurb="2×2 窗口扫过特征图，最大 / 平均汇聚把它缩小、保留要点（平移不变）。" %}
   {% include viz-card.html url="/viz/receptive-field/" title="感受野" blurb="拖层数，看顶层一个神经元的感受野（蓝色锥）怎样随深度张开——深度换广度。" %}
 </div>
 
@@ -124,11 +123,7 @@ redirect_from:
 ## 第 7 章 · 网络优化与正则化
 
 <div class="viz-grid">
-  {% include viz-card.html
-     url="/viz/optimizers/"
-     title="优化算法对比"
-     blurb="SGD / Momentum / Adam 等在三维损失面上的轨迹，附交互式资源。"
-     thumb="/viz/opt-3d.gif" %}
+  {% include viz-card.html url="/viz/optimizers/" title="优化算法实验台" blurb="调学习率、动量和谷地形状，同步比较 SGD / Momentum / Adam 的轨迹与损失，回看每一步。" %}
   {% include viz-card.html url="/viz/momentum/" title="学习率与动量" blurb="窄长山谷里普通梯度下降 vs 动量两球赛跑，调学习率看震荡、发散与加速。" %}
   {% include viz-card.html url="/viz/adam/" title="自适应优化器 Adam" blurb="窄长山谷里 SGD / 动量 / Adam 三球赛跑，看 Adam 每参数自适应学习率又快又稳。" %}
   {% include viz-card.html url="/viz/lr-schedule/" title="学习率调度" blurb="学习率随步数的“形状”才关键：没预热的大学习率开头就把损失冲飞；预热 + 余弦退火则平稳下降、收得更低。" %}
@@ -142,11 +137,6 @@ redirect_from:
 ### 注意力机制
 
 <div class="viz-grid">
-  {% include viz-card.html
-     url="/viz/attention/"
-     title="注意力机制"
-     blurb="编码—解码注意力、自注意力与多头注意力的可视化。"
-     thumb="/assets/viz/ext/attention-jalammar.jpg" %}
   {% include viz-card.html url="/viz/self-attention/" title="点词看注意力" blurb="点句子里的一个词，看自注意力把它连向相关的词（如“它”指向“小猫”）。" %}
   {% include viz-card.html url="/viz/embeddings/" title="词向量类比" blurb="二维语义空间里‘国王−男人+女人≈王后’，看词与词的关系就是向量方向。" %}
   {% include viz-card.html url="/viz/qkv-attention/" title="QKV 注意力计算" blurb="拆开注意力的算法：Query·Key 算分数→softmax→对 Value 加权，看“它”怎么算出指向“猫”。" %}

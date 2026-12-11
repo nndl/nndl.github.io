@@ -49,6 +49,7 @@ FONT = "-apple-system,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif"
 # Site palette (kept in sync with assets/css/style.css variables, hardcoded here).
 TEAL = "#155e75"; TEALF = "#e4edf0"; GOLD = "#b7791f"; BLUE = "#2563eb"; RED = "#b5524a"
 FOREST = "#266a4f"; INK = "#2a3b36"; AXIS = "#9aa3a8"; EDGE = "#b9c2c7"
+BOOK_BLUE = "#4977a6"; BOOK_BLUEF = "#edf2f9"; BOOK_AMBER = "#c89a52"; BOOK_AMBERF = "#fdf7ec"
 
 # ---------------------------------------------------------------- primitives
 
@@ -688,6 +689,78 @@ def _t_gan_training():
     b.append(text(160, 190, "假分布贴上真分布", 11, AXIS))
     return svg("".join(b))
 
+def _t_cnn_conv_2d():
+    b = []
+    # A compact input → kernel → feature-map thumbnail for the interactive lab.
+    x0, y0, cell = 22, 62, 18
+    for r in range(5):
+        for c in range(5):
+            fill = BOOK_BLUEF if 1 <= r <= 3 and 1 <= c <= 3 else BOOK_AMBERF
+            stroke = BOOK_BLUE if 1 <= r <= 3 and 1 <= c <= 3 else BOOK_AMBER
+            b.append(rect(x0 + c * cell, y0 + r * cell, cell - 2, cell - 2, fill, stroke, 0.8, rx=2))
+    b.append(rect(x0 + cell - 1, y0 + cell - 1, cell * 3 - 1, cell * 3 - 1, "none", BOOK_BLUE, 2.2, rx=2))
+    b.append(arrow(122, 106, 143, 106, AXIS, 2))
+    for r in range(3):
+        for c in range(3):
+            b.append(rect(150 + c * 18, 70 + r * 18, 16, 16, BOOK_BLUEF, BOOK_BLUE, 0.9, rx=2))
+    b.append(arrow(210, 106, 232, 106, AXIS, 2))
+    for r in range(4):
+        for c in range(4):
+            current = r == 0 and c == 3
+            b.append(rect(240 + c * 17, 62 + r * 17, 15, 15, BOOK_AMBERF, BOOK_BLUE if current else BOOK_AMBER, 2.0 if current else 0.8, rx=2))
+    b.append(text(62, 164, "输入窗口", 11, BOOK_BLUE))
+    b.append(text(177, 164, "K", 12, BOOK_BLUE, 700))
+    b.append(text(268, 164, "输出 Y", 11, BOOK_AMBER))
+    b.append(text(160, 190, "逐格乘加，得到特征图", 11, AXIS))
+    return svg("".join(b))
+
+def _t_cnn_conv_more():
+    b = []
+    b.append(text(72, 25, "转置卷积", 11, BOOK_BLUE, 700))
+    b.append(text(246, 25, "空洞卷积", 11, BOOK_BLUE, 700))
+    # scatter-add: a highlighted input patch contributes to a larger output grid
+    cell = 15
+    for r in range(3):
+        for c in range(3):
+            active = r == 1 and c == 1
+            b.append(rect(18 + c * cell, 54 + r * cell, cell - 1, cell - 1,
+                          BOOK_BLUEF if active else BOOK_AMBERF,
+                          BOOK_BLUE if active else BOOK_AMBER, 1.1, rx=2))
+    b.append(arrow(68, 76, 92, 76, AXIS, 2))
+    for r in range(5):
+        for c in range(5):
+            active = 1 <= r <= 3 and 1 <= c <= 3
+            b.append(rect(96 + c * 14, 40 + r * 14, 13, 13,
+                          BOOK_BLUEF if active else BOOK_AMBERF,
+                          BOOK_BLUE if active else BOOK_AMBER, 0.8, rx=2))
+    # dilation: only nine blue samples inside a wider effective window
+    cell = 13; ox, oy = 188, 40
+    for r in range(7):
+        for c in range(7):
+            active = 1 <= r <= 5 and 1 <= c <= 5 and (r - 1) % 2 == 0 and (c - 1) % 2 == 0
+            hole = 1 <= r <= 5 and 1 <= c <= 5 and not active
+            fill = BOOK_BLUEF if active else ("#f7f5f1" if hole else BOOK_AMBERF)
+            stroke = BOOK_BLUE if active else ("#c9c5bc" if hole else BOOK_AMBER)
+            b.append(rect(ox + c * cell, oy + r * cell, cell - 1, cell - 1, fill, stroke, 0.8, rx=1))
+    b.append(rect(ox + cell - 1, oy + cell - 1, cell * 5 - 1, cell * 5 - 1, "none", BOOK_BLUE, 1.8, rx=2))
+    b.append(text(61, 143, "输入 → 大图", 10, INK))
+    b.append(text(234, 143, "d=2：5×5 感受野", 10, INK))
+    b.append(text(160, 181, "散射累加 · 稀疏取样", 11, AXIS))
+    return svg("".join(b))
+
+def _t_optimizers():
+    b = []
+    cx, cy = 164, 102
+    for rx, ry in [(16, 4), (30, 8), (48, 13), (70, 19), (96, 27), (126, 36)]:
+        b.append(f'<ellipse cx="{n(cx)}" cy="{n(cy)}" rx="{n(rx)}" ry="{n(ry)}" fill="none" stroke="{EDGE}" stroke-width="1.1"/>')
+    b.append(poly([(38, 158), (116, 58), (92, 138), (142, 83), (160, 108)], TEAL, 2.4))
+    b.append(poly([(38, 158), (89, 126), (132, 109), (160, 103)], FOREST, 2.4, dash="6 3"))
+    b.append(poly([(38, 158), (104, 114), (143, 104), (160, 102)], GOLD, 2.4, dash="2 3"))
+    b.append(circ(38, 158, 4, AXIS, "#fff", 1.2))
+    b.append(circ(cx, cy, 5, GOLD, "#fff", 1.6))
+    b.append(text(160, 188, "SGD · Momentum · Adam", 11, AXIS))
+    return svg("".join(b))
+
 # slug -> draw function. Add new entries here.
 THUMBS = {
     "rnn-unroll": _t_rnn_unroll,
@@ -714,6 +787,9 @@ THUMBS = {
     "loss-functions": _t_loss_functions,
     "svd-lowrank": _t_svd_lowrank,
     "gan-training": _t_gan_training,
+    "cnn-conv-2d": _t_cnn_conv_2d,
+    "cnn-conv-more": _t_cnn_conv_more,
+    "optimizers": _t_optimizers,
 }
 
 # ---------------------------------------------------------------- validation
